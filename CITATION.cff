@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use PureLoRA+, please cite the accompanying paper."
+type: software
+title: "PureLoRA+: Rethinking Joint Training for Multimodal Continual Instruction Tuning"
+version: 0.1.0
+date-released: 2026-11-28
+url: "https://github.com/RINC-CL/PureLoRA-Plus"
+repository-code: "https://github.com/RINC-CL/PureLoRA-Plus"
+license: MIT
+authors:
+  - family-names: Yi
+    given-names: Huiyu
+    email: huiyuyi@smail.nju.edu.cn
+  - family-names: Zhang
+    given-names: Bogang
+  - family-names: Xu
+    given-names: Yongqi
+  - family-names: Xu
+    given-names: Zhiming
+  - family-names: Tu
+    given-names: Dunwei
+  - family-names: Xu
+    given-names: Baile
+    email: xubaile@nju.edu.cn
+  - family-names: Shen
+    given-names: Furao
+    email: frshen@nju.edu.cn

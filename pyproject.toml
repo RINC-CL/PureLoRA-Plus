@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "purelora-plus"
+version = "0.1.0"
+description = "Portable frozen-feature WPM routing, RSC calibration, and validation-based expert selection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Huiyu Yi", email = "huiyuyi@smail.nju.edu.cn"},
+  {name = "Bogang Zhang"},
+  {name = "Yongqi Xu"},
+  {name = "Xu Zhiming"},
+  {name = "Dunwei Tu"},
+  {name = "Baile Xu", email = "xubaile@nju.edu.cn"},
+  {name = "Furao Shen", email = "frshen@nju.edu.cn"},
+]
+dependencies = ["numpy>=1.23,<2", "scikit-learn>=1.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+host = [
+  "torch>=2.0", "torchvision>=0.15", "transformers==4.31.0",
+  "tokenizers==0.13.3", "accelerate==0.21.0", "sentencepiece>=0.1.99",
+  "einops>=0.6", "Pillow>=10", "safetensors>=0.4", "shortuuid>=1.0",
+  "requests>=2.28", "deepspeed>=0.10",
+]
+caption-eval = ["pycocotools>=2.0.7", "pycocoevalcap>=1.2"]
+
+[project.scripts]
+purelora-plus = "purelora_plus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["purelora_plus*", "prism*"]
+
+[tool.setuptools.package-data]
+prism = ["configs/*.json", "runtime/config/deepspeed/*.json"]
+
+[tool.setuptools.data-files]
+"share/purelora-plus/licenses" = ["LICENSE", "LICENSES/Apache-2.0.txt", "LICENSES/MMF-LICENSE.txt", "THIRD_PARTY_NOTICES.md"]

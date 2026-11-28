@@ -1,0 +1,138 @@
+{
+  "benchmark": "trigap",
+  "data_root": "../../data",
+  "model_root": "../../models",
+  "base_model": "llava-v1.5-7b",
+  "vision_tower": "clip-vit-large-patch14-336",
+  "routing_tower": "clip-vit-large-patch14-336",
+  "output_root": "../../outputs/trigap",
+  "rank_per_expert": 8,
+  "lora_alpha_per_expert": 16,
+  "seed": 42,
+  "training": {
+    "epochs": 3,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0002,
+    "min_learning_rate": 2e-05,
+    "warmup_epochs": 0.03,
+    "lora_dropout": 0,
+    "precision": "bf16"
+  },
+  "generation": {
+    "precision": "fp32",
+    "max_new_tokens": 128
+  },
+  "tasks": [
+    {
+      "id": 0,
+      "name": "PMCVQA",
+      "train_file": "trigap/PMCVQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/PMCVQA/validation_questions.json",
+      "validation_annotations": "trigap/PMCVQA/validation_annotations.json",
+      "test_questions": "trigap/PMCVQA/test_questions.json",
+      "test_annotations": "trigap/PMCVQA/test_annotations.json"
+    },
+    {
+      "id": 1,
+      "name": "DocVQA",
+      "train_file": "trigap/DocVQA/train_units.json",
+      "image_root": "images",
+      "metric": "anls",
+      "validation_questions": "trigap/DocVQA/validation_questions.json",
+      "validation_annotations": "trigap/DocVQA/validation_annotations.json",
+      "test_questions": "trigap/DocVQA/test_questions.json",
+      "test_annotations": "trigap/DocVQA/test_annotations.json"
+    },
+    {
+      "id": 2,
+      "name": "ChartQA",
+      "train_file": "trigap/ChartQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/ChartQA/validation_questions.json",
+      "validation_annotations": "trigap/ChartQA/validation_annotations.json",
+      "test_questions": "trigap/ChartQA/test_questions.json",
+      "test_annotations": "trigap/ChartQA/test_annotations.json"
+    },
+    {
+      "id": 3,
+      "name": "IconQA",
+      "train_file": "trigap/IconQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/IconQA/validation_questions.json",
+      "validation_annotations": "trigap/IconQA/validation_annotations.json",
+      "test_questions": "trigap/IconQA/test_questions.json",
+      "test_annotations": "trigap/IconQA/test_annotations.json"
+    },
+    {
+      "id": 4,
+      "name": "InfographicVQA",
+      "train_file": "trigap/InfographicVQA/train_units.json",
+      "image_root": "images",
+      "metric": "anls",
+      "validation_questions": "trigap/InfographicVQA/validation_questions.json",
+      "validation_annotations": "trigap/InfographicVQA/validation_annotations.json",
+      "test_questions": "trigap/InfographicVQA/test_questions.json",
+      "test_annotations": "trigap/InfographicVQA/test_annotations.json"
+    },
+    {
+      "id": 5,
+      "name": "ArxivQA",
+      "train_file": "trigap/ArxivQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/ArxivQA/validation_questions.json",
+      "validation_annotations": "trigap/ArxivQA/validation_annotations.json",
+      "test_questions": "trigap/ArxivQA/test_questions.json",
+      "test_annotations": "trigap/ArxivQA/test_annotations.json"
+    },
+    {
+      "id": 6,
+      "name": "Roadside",
+      "train_file": "trigap/Roadside/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/Roadside/validation_questions.json",
+      "validation_annotations": "trigap/Roadside/validation_annotations.json",
+      "test_questions": "trigap/Roadside/test_questions.json",
+      "test_annotations": "trigap/Roadside/test_annotations.json"
+    },
+    {
+      "id": 7,
+      "name": "ChemVQA",
+      "train_file": "trigap/ChemVQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/ChemVQA/validation_questions.json",
+      "validation_annotations": "trigap/ChemVQA/validation_annotations.json",
+      "test_questions": "trigap/ChemVQA/test_questions.json",
+      "test_annotations": "trigap/ChemVQA/test_annotations.json"
+    },
+    {
+      "id": 8,
+      "name": "FloodNetVQA",
+      "train_file": "trigap/FloodNetVQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/FloodNetVQA/validation_questions.json",
+      "validation_annotations": "trigap/FloodNetVQA/validation_annotations.json",
+      "test_questions": "trigap/FloodNetVQA/test_questions.json",
+      "test_annotations": "trigap/FloodNetVQA/test_annotations.json"
+    },
+    {
+      "id": 9,
+      "name": "CLEVR",
+      "train_file": "trigap/CLEVR/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "trigap/CLEVR/validation_questions.json",
+      "validation_annotations": "trigap/CLEVR/validation_annotations.json",
+      "test_questions": "trigap/CLEVR/test_questions.json",
+      "test_annotations": "trigap/CLEVR/test_annotations.json"
+    }
+  ]
+}

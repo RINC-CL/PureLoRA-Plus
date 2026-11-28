@@ -1,0 +1,94 @@
+{
+  "benchmark": "ucit",
+  "data_root": "../../data",
+  "model_root": "../../models",
+  "base_model": "llava-v1.5-7b",
+  "vision_tower": "clip-vit-large-patch14-336",
+  "routing_tower": "clip-vit-large-patch14-336",
+  "output_root": "../../outputs/ucit",
+  "rank_per_expert": 8,
+  "lora_alpha_per_expert": 16,
+  "seed": 42,
+  "training": {
+    "epochs": 3,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0002,
+    "min_learning_rate": 2e-05,
+    "warmup_epochs": 0.03,
+    "lora_dropout": 0,
+    "precision": "bf16"
+  },
+  "generation": {
+    "precision": "fp32",
+    "max_new_tokens": 128
+  },
+  "tasks": [
+    {
+      "id": 0,
+      "name": "ImageNet-R",
+      "train_file": "ucit/ImageNet-R/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "ucit/ImageNet-R/validation_questions.json",
+      "validation_annotations": "ucit/ImageNet-R/validation_annotations.json",
+      "test_questions": "ucit/ImageNet-R/test_questions.json",
+      "test_annotations": "ucit/ImageNet-R/test_annotations.json"
+    },
+    {
+      "id": 1,
+      "name": "ArxivQA",
+      "train_file": "ucit/ArxivQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "ucit/ArxivQA/validation_questions.json",
+      "validation_annotations": "ucit/ArxivQA/validation_annotations.json",
+      "test_questions": "ucit/ArxivQA/test_questions.json",
+      "test_annotations": "ucit/ArxivQA/test_annotations.json"
+    },
+    {
+      "id": 2,
+      "name": "Vizcap",
+      "train_file": "ucit/Vizcap/train_units.json",
+      "image_root": "images",
+      "metric": "caption",
+      "validation_questions": "ucit/Vizcap/validation_questions.json",
+      "validation_annotations": "ucit/Vizcap/validation_annotations.json",
+      "test_questions": "ucit/Vizcap/test_questions.json",
+      "test_annotations": "ucit/Vizcap/test_annotations.json"
+    },
+    {
+      "id": 3,
+      "name": "IconQA",
+      "train_file": "ucit/IconQA/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "ucit/IconQA/validation_questions.json",
+      "validation_annotations": "ucit/IconQA/validation_annotations.json",
+      "test_questions": "ucit/IconQA/test_questions.json",
+      "test_annotations": "ucit/IconQA/test_annotations.json"
+    },
+    {
+      "id": 4,
+      "name": "CLEVR",
+      "train_file": "ucit/CLEVR/train_units.json",
+      "image_root": "images",
+      "metric": "exact",
+      "validation_questions": "ucit/CLEVR/validation_questions.json",
+      "validation_annotations": "ucit/CLEVR/validation_annotations.json",
+      "test_questions": "ucit/CLEVR/test_questions.json",
+      "test_annotations": "ucit/CLEVR/test_annotations.json"
+    },
+    {
+      "id": 5,
+      "name": "Flickr30k",
+      "train_file": "ucit/Flickr30k/train_units.json",
+      "image_root": "images",
+      "metric": "caption",
+      "validation_questions": "ucit/Flickr30k/validation_questions.json",
+      "validation_annotations": "ucit/Flickr30k/validation_annotations.json",
+      "test_questions": "ucit/Flickr30k/test_questions.json",
+      "test_annotations": "ucit/Flickr30k/test_annotations.json"
+    }
+  ]
+}

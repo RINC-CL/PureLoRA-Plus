@@ -8,10 +8,16 @@ School of Artificial Intelligence and National Key Laboratory for Novel Software
 Technology, Nanjing University, China.
 \*Equal contribution as second authors. †Corresponding authors.
 
-[Paper PDF](https://github.com/RINC-CL/PureLoRA-Plus/releases/download/v0.1.0/PureLoRAPlus_arxiv.pdf)
-· [Paper source](https://github.com/RINC-CL/PureLoRA-Plus/releases/download/v0.1.0/PureLoRAPlus_arxiv_source.zip)
+[Paper PDF](https://github.com/RINC-CL/PureLoRA-Plus/releases/download/arxiv-2026-11-30/PureLoRAPlus_arxiv.pdf)
+· [Paper source](https://github.com/RINC-CL/PureLoRA-Plus/releases/download/arxiv-2026-11-30/PureLoRAPlus_arxiv_source.zip)
+· [FLEX benchmark](https://github.com/RINC-CL/FLEX)
 
-PureLoRA+ learns one LoRA per task and composes the frozen experts at inference:
+**Learn separately, compose at inference.** PureLoRA+ learns one LoRA per task
+and composes the frozen experts at inference.
+
+[![PureLoRA+ overview: independent LoRA experts with ECS, WPM, and RSC](docs/assets/images/purelora-plus-main-figure.png)](docs/assets/images/purelora-plus-main-figure.pdf)
+
+## Method overview
 
 - **ECS** selects each task's checkpoint using its official validation generation score.
 - **WPM** uses within-task covariance to improve image/text prototype matching.
@@ -24,6 +30,8 @@ layers and generated tokens.
 ## Install
 
 ```bash
+git clone https://github.com/RINC-CL/PureLoRA-Plus.git
+cd PureLoRA-Plus
 python -m pip install -e '.[host]'
 ```
 
@@ -76,10 +84,10 @@ It provides `prepare`, `fit`, `route` and `select-epochs` commands.
 | PureLoRA | 54.60 |
 | PureLoRA + WPM + RSC | 57.11 ± 0.13 |
 | PureLoRA (3 epochs) | 57.90 |
-| PureLoRA+ | 59.80 ± 0.06 |
+| **PureLoRA+** | **59.80 ± 0.06** |
 
-The added configurations report three training seeds. Full benchmark results
-and analysis are available in the paper.
+WPM+RSC and full PureLoRA+ report the mean and sample standard deviation over
+three training seeds. Full benchmark results and analysis are available in the paper.
 
 ## Tests and license
 

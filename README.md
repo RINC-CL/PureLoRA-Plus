@@ -8,14 +8,19 @@ School of Artificial Intelligence and National Key Laboratory for Novel Software
 Technology, Nanjing University, China.
 \*Equal contribution as second authors. †Corresponding authors.
 
-[Paper PDF](https://github.com/RINC-CL/PureLoRA-Plus/releases/download/arxiv-2026-11-30/PureLoRAPlus_arxiv.pdf)
-· [Paper source](https://github.com/RINC-CL/PureLoRA-Plus/releases/download/arxiv-2026-11-30/PureLoRAPlus_arxiv_source.zip)
+[arXiv](https://arxiv.org/abs/2612.00077)
+· [Paper PDF](https://arxiv.org/pdf/2612.00077)
+· [Paper source](https://arxiv.org/src/2612.00077)
 · [FLEX benchmark](https://github.com/RINC-CL/FLEX)
 
 **Learn separately, compose at inference.** PureLoRA+ learns one LoRA per task
 and composes the frozen experts at inference.
 
 [![PureLoRA+ overview: independent LoRA experts with ECS, WPM, and RSC](docs/assets/images/purelora-plus-main-figure.png)](docs/assets/images/purelora-plus-main-figure.pdf)
+
+## News
+
+- **2026-12-03:** PureLoRA+ is now available on [arXiv](https://arxiv.org/abs/2612.00077).
 
 ## Method overview
 
@@ -88,6 +93,22 @@ It provides `prepare`, `fit`, `route` and `select-epochs` commands.
 
 WPM+RSC and full PureLoRA+ report the mean and sample standard deviation over
 three training seeds. Full benchmark results and analysis are available in the paper.
+
+## Citation
+
+If you use PureLoRA+ in your research, please cite our paper:
+
+```bibtex
+@misc{yi2026purelora,
+  title         = {PureLoRA+: Rethinking Joint Training for Multimodal Continual Instruction Tuning},
+  author        = {Huiyu Yi and Bogang Zhang and Yongqi Xu and Zhiming Xu and Dunwei Tu and Baile Xu and Furao Shen},
+  year          = {2026},
+  eprint        = {2612.00077},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.00077}
+}
+```
 
 ## Tests and license
 
